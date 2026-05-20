@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa Estudantil</title>
+<!-- Importando uma fonte moderna -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #2563eb;       /* Azul moderno e vivo */
+    --primary-light: #eff6ff; /* Fundo suave para os cards */
+    --bg: #f8fafc;            /* Fundo geral da página */
+    --text-dark: #0f172a;     /* Cor de texto principal */
+    --text-muted: #64748b;    /* Cor de texto secundária */
+    --radius: 12px;           /* Arredondamento padrão */
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    background: linear-gradient(135deg, #1d4ed8, var(--primary));
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+header p {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background: white;
+    padding: 0 10px;
+    gap: 5px;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Transformando os botões em Abas de App */
+nav button {
+    background: none;
+    color: var(--text-muted);
+    border: none;
+    padding: 16px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav button:hover {
+    color: var(--primary);
+}
+
+/* Aba ativa */
+nav button.active-btn {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.box {
+    display: none;
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.box.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.box h2 {
+    margin: 0 0 16px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.card {
+    background: var(--primary-light);
+    color: #1e40af;
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: var(--radius);
+    font-weight: 500;
+    border: 1px solid #dbeafe;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* Animação suave ao trocar de aba */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>☕ COPA ESTUDANTIL</h1>
+<p>Eventos, sorteios, doações e fila online</p>
+</header>
+
+<nav>
+<button id="btn-eventos" class="active-btn" onclick="abrir('eventos')">Eventos</button>
+<button id="btn-sorteios" onclick="abrir('sorteios')">Sorteios</button>
+<button id="btn-doacoes" onclick="abrir('doacoes')">Doações</button>
+<button id="btn-fila" onclick="abrir('fila')">Fila Online</button>
+</nav>
+
+<div class="container">
+
+<div id="eventos" class="box active">
+<h2>Programe-se!</h2>
+<div class="card">📅 Organização Geral</div>
+<div class="card">🎉 Festival Universitário</div>
+</div>
+
+<div id="sorteios" class="box">
+<h2>Sorteios Ativos</h2>
+<div class="card">💰 Sorteio de Dinheiro</div>
+<div class="card">🍔 Sorteio de Vale Refeição</div>
+</div>
+
+<div id="doacoes" class="box">
+<h2>Contribua com a nossa comunidade</h2>
+<div class="card">❤️ Ajude a manter a estrutura da Copa na UDF</div>
+</div>
+
+<div id="fila" class="box">
+<h2>Fila Online em Tempo Real</h2>
+<div class="card" style="background: #f0fdf4; color: #166534; border-color: #bbf7d0;">
+    📌 Sua posição atual na fila: <strong>12º lugar</strong>
+</div>
+</div>
+
+</div>
+
+<script>
+function abrir(secao){
+    // Esconde todas as caixas de conteúdo
+    document.querySelectorAll('.box').forEach(el => el.classList.remove('active'));
+    
+    // Remove a classe ativa de todos os botões do menu
+    document.querySelectorAll('nav button').forEach(el => el.classList.remove('active-btn'));
+    
+    // Mostra a seção clicada e ativa o respectivo botão
+    document.getElementById(secao).classList.add('active');
+    document.getElementById('btn-' + secao).classList.add('active-btn');
+}
+</script>
+
+</body>
+</html>
